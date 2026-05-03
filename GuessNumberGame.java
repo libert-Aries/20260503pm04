@@ -96,13 +96,14 @@ public class GuessNumberGame {
             System.out.print("\n请输入你的猜测: ");
             try {
                 int guess = Integer.parseInt(scanner.nextLine());
-                currentAttempts++;
-                player.incrementGuessCount();
                 
                 if (guess < minRange || guess > maxRange) {
                     System.out.println("提示: 请输入 " + minRange + " 到 " + maxRange + " 之间的数字！");
                     continue;
                 }
+                
+                currentAttempts++;
+                player.incrementGuessCount();
                 
                 if (guess == targetNumber) {
                     gameOver = true;
